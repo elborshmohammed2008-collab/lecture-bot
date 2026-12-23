@@ -12,9 +12,11 @@ async def handle(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
     await update.message.reply_text("بنزل الصوت... استنى")
     try:
-        subprocess.run(["yt-dlp","-x","--audio-format","mp3","-o","lec.mp3",
-                        "--extractor-args","youtube:player_client=android",
-                        "--no-check-certificates", text], check=True)
+        if os.path.exists("lec.mp3"):
+            os.remove("lec.mp3")
+        subprocess.run(["yt-dlp", "--cookies", "cookies.txt", "-x", "--audio-format", "mp3",
+                        "-o", "lec.mp3", "--no-check-certificates", text], check=True)
+
         await update.message.reply_text("نزل، هلقيت بفرغه بـ Groq...")
         with open("lec.mp3","rb") as f:
             r = requests.post(
